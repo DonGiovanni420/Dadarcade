@@ -1,0 +1,41 @@
+<!-- HTML FOR MEMORUY MATCH GAME -->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memory Match ~~~ DonGiovanni</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="./game.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="title">Dad's Brain Games ~ Memory Match</h1>
+    <a class="parents-link" href="../../">HOMEPAGE</a>
+  </header>
+
+  <main class="gamewrap">
+    <div class="panel">
+      <div class="stat"><strong>Moves:</strong> <span id="moves">0</span></div>
+      <div class="stat"><strong>Pairs:</strong> <span id="pairs">0</span><span id="totalPairs">0</span></div>
+      <button class="btn" id="resetBtn">Reset</button>
+    </div>
+
+    <section class="board" id="board" aria-label="Memory card board"></section>
+
+    <div class="win" id="win" hidden>
+      <div class="winbox">
+        <div style="font-size: 36px;">Award</div>
+        <h2 style="margin: 10px 0 6px;">You won!</h2>
+        <p style="margin: 0 0 14px: color: var(--muted);">Now act suprised so Dad feels smart.</p>
+        <button class="btn" id="playAgainBtn">Play Again</button>
+        <a class="btn secondary" href="../../">Back to Arcade</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
+      

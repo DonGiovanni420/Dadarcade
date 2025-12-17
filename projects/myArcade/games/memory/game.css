@@ -1,0 +1,80 @@
+<!-- CSS FOR MEMORY GAME -->
+
+.gamewrap {
+  height: calc(100% - 74px);
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.stat { color: var(--muted); }
+
+.btn {
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 27, 45, 0.85);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.btn:secondary { text-decoration: none; display: inline-block; text-align: center; }
+
+.board {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+}
+
+@media (min-width: 700px) {
+  .board  { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.card {
+  height: 72px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: linear-gradient(180deg, rgba(20, 27, 45, 0.95), rgba(16, 23, 42, 0.85));
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card.hidden { color: transparent; }
+.card.revealed {color: var(--text); }
+
+.win {
+  position: fixed;
+  inset: 74px 0 0 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.winbox {
+  width: min(420px, 100%);
+  border-radius: 18px;
+  padding: 18px;
+  background: linear-gradient(180deg, var(--card), var(--card2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+

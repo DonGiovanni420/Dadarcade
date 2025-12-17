@@ -1,0 +1,112 @@
+/* CSS for the Main  Menu of myArcade */
+;
+:root {
+  --bg: #0b0f1a;
+  --card: #141b2d;
+  --card2: #10172a
+  --text: #eef2ff;
+  --muted: #aab3d6;
+  --focus: #9aa6ff;
+  --danger: #ff6b6b;
+  --good: #7CFFB2;
+  --: radius: 18px;
+}
+
+* { box-sizing: border-box}
+
+html, body { height: 100%}
+
+body {
+  margin: 0%;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1000px 700px at 20% 10%, #1a2350 0%, var(--bg) 55%);
+  color: var(--text);
+  overflow: hidden; /* This prevents scrolling */
+}
+
+.topbar {
+  height: 74px;
+  display: flex;
+  align-items;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(20, 27, 45, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.title {
+  margin: 0%;
+  font-size: 22px;
+  letter-spacing 0.2px;
+} 
+
+.parents-link {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(16, 23, 42, 0.6);
+)
+.parent-link:focus visible {
+  outline: 3px solid var(--focus);
+  outline-offse: 2px;
+}
+
+.wrap {
+  height: calc( 100% - 74px);
+  display: grid;
+  flex-direction: column;
+}
+
+.grid {
+  flex: 1;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+}
+
+@media (min-width: 800px;) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 800px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  background; linear-gradient(180deg, var(--card), var(--card2));
+  border: 1px solid rgba(255, 255, 255, 255, 0.10);
+  min-height: 140px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.title:active { transform: transplant(1 px); }
+.title:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.title .emoji { font-size: 34px; }
+.title .name { font-size: 20px; margin-top: 6px; }
+.title .desc { color: var(--muted); margin-top: 8px; line-height: 1.25; }
+.title .meta { margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+.footer {
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0, 0.08);
+  color: var(--muted);
+  font-size: 12px;
+}

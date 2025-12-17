@@ -1,0 +1,146 @@
+<!-- HTML LOGIC FOR PARENTS AREA -->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parent's Area ~ Dad's Arcade</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .pwrap { height: calc(100% - 74px); padding: 16px; overflow: auto; }
+    .cardish {  }
+    .row {  }
+    .inp {  }
+    .hint {  }
+    .list {  }
+    label {  }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="title">🛠   Parents</h1>
+    <a class="parents-link" href="../">🏠 Home</a>
+  </header>
+
+  <main class="pwrap">
+    <div class="cardish" id="gateCard">
+      <h2 style="margin: 0 0 8px;">Grown-Ups Only</h2>
+      <p class="hint" style="margin-top:0;">
+        Tiny gate so the kids don't "accidentally" delete everything (they will, and they'll be innocent the whole time).
+      </p>
+
+      <div class="row">
+        <span class="hint">Answer:</span>
+        <strong id="q"></strong>
+        <input class="inp" id="a" inputmode="numeric" placeholder="Number" />
+        <button class="btn" id="unlock">Unlock</button>
+      </div>
+
+      <p class="hint" id="msg" style="margin-bottom:0;"></p>
+    </div>
+
+    <div class="cardish" id="settingsCard" hidden>
+      <h2 style="margin: 0 0 8px;">Arcade Settings</h2>
+      <p class="hint" style="margin-top:0;">Hide games from Main Menu (They still exist, they just hide)</p>
+      <div class="list" id="gamesList"></div>
+
+      <div class="row" style="margin-top: 12px;">
+        <button class="btn" id="showAll">Show All</button>
+        <button class="btn" id="hideAll">Hide All</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const GAMES = [
+      { id: "memory", name: "🧠 Memory Match" },
+      ]
+
+    const qEl = document.getElementById("q");
+    const aEl = document.getElementById("a");
+    const msgEl = document.getElementById("msg");
+    const gateCard = document.getElementById("gateCard");
+    const settingsCard = document.getElementById("settingsCard");
+    const gamesList = document.getElementById("gamesList");
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+    let x = randInt(6, 9);
+    let y = randInt(6, 9);
+    let answer = x + y;
+    qEl.textContent = `${x} + ${y} = ?`;
+
+
+    function getHidden() {
+      try {
+        const raw = localStorage.getItem("dadArcade
+          }
+        }
+    qEl.textContent = `${x} + ${y} = ?`;
+
+    function getHidden() {
+      try {
+        const raw = localStorage.getItem("dadArcadeHiddenGames");
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+          }
+        } catch{ return new Set(); }
+    }
+
+    function setHidden(set) {
+      localStorage.setItem("dadArcadeHiddenGames", JSON.stringify([...set]));
+     }
+
+    function renderList() {
+      const hidden = getHidden();
+      gamesList.innerHTML = "";
+
+      for (const g of GAMES) {
+        const label = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "cheeckbox";
+        cb.checked = !hidden.has(g.id);
+
+        cb.addEventListener("change", () => {
+          const h = getHidden();
+          if (cb.checked) h.delete(g.id);
+          else h.add(g.id);
+          setHidden(h);
+        });
+
+        const span = document.createElement("span");
+        span.textContent = g.name;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        gamesList.appendChild(label);
+      }
+    }
+
+    document.getElementById("unlock").addEventListener("click", () => {
+      const val = Number(aEl.value.trim());
+      if (val === answer) {
+        gateCard.hidden = true;
+        settingsCard.hidden = false;
+        renderList();
+      } else {
+        msgEl.textContent = "Nope 😄 Try Again.";
+      }
+    });
+
+    document.getElementById("showAll").addEventListener("click", () => {
+      setHidden(new Set());
+      renderList();
+    });
+
+    document.getElementById("hideAll").addEventListener("click", () => {
+      setHidden(new Set(GAMES.map(g => g.id)));
+      renderList();
+    });
+  </script>
+</body>
+</html>
+     
+
